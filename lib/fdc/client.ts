@@ -26,14 +26,27 @@ export interface FdcFoodItem {
   servingSizeUnit?: string;
 }
 
-export interface FdcNutrient {
+/** Search-endpoint nutrient shape: { nutrientId, value } */
+export interface FdcSearchNutrient {
   nutrientId: number;
   nutrientName: string;
   value: number | null;
   unitName: string;
-  /** Rank in the FDC display order */
   rank?: number;
 }
+
+/** Detail-endpoint nutrient shape: { nutrient: { id, ... }, amount } */
+export interface FdcDetailNutrient {
+  nutrient: {
+    id: number;
+    name?: string;
+    unitName?: string;
+  };
+  amount: number | null;
+}
+
+/** Union of both formats normalise.ts handles */
+export type FdcNutrient = FdcSearchNutrient | FdcDetailNutrient;
 
 export interface FdcFoodPortion {
   gramWeight: number;
@@ -71,8 +84,6 @@ export async function searchFdcFoods(
       dataType: dataTypes,
       pageSize,
       pageNumber,
-      sortBy: "relevance",
-      sortOrder: "desc",
     }),
   });
 

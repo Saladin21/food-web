@@ -67,7 +67,7 @@ export async function mimoCompletion(
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      api_key: apiKey,
+      "api-key": apiKey,
       Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify(request),
@@ -96,7 +96,7 @@ export async function mimoStreamingCompletion(
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      api_key: apiKey,
+      "api-key": apiKey,
       Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({ ...request, stream: true }),

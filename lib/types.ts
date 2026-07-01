@@ -15,6 +15,8 @@ export type PortionInfo = {
   ambiguous: boolean;
   raw?: string;
   clarification?: string;
+  /** Set when user says "N servings" — portion multiplier vs absolute weight. */
+  servings?: number;
 };
 
 export type FoodAnalysis = {
@@ -88,6 +90,8 @@ export type FdcMatch = {
   brandName?: string;
   rankScore?: number;
   nutrientsPer100g: NutritionValues;
+  /** False when no FDC match was found — nutrition values are all null. */
+  nutritionAvailable: boolean;
 };
 
 export type NutritionLabel = {

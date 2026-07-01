@@ -15,8 +15,17 @@ function confidenceVariant(
   return confidence ?? "medium";
 }
 
+function isNoNutritionMatch(fdcMatch: FoodState["fdcMatch"]): boolean {
+  return (
+    fdcMatch.fdcId === 0 ||
+    fdcMatch.dataType === "Unknown" ||
+    !fdcMatch.nutrientsPer100g
+  );
+}
+
 export function FoodSummaryCard({ foodState }: FoodSummaryCardProps) {
   const { analysis, fdcMatch, currentPortion } = foodState;
+  const noMatch = isNoNutritionMatch(fdcMatch);
 
   return (
     <Card className="overflow-hidden border-border bg-white shadow-sm">
@@ -61,12 +70,25 @@ export function FoodSummaryCard({ foodState }: FoodSummaryCardProps) {
               <Info className="h-3.5 w-3.5" />
               Nutrition source
             </div>
-            <p className="mt-1 text-sm font-semibold text-foreground line-clamp-2">
-              {fdcMatch.description}
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              FDC ID {fdcMatch.fdcId}
-            </p>
+            {noMatch ? (
+              <>
+                <p className="mt-1 text-sm font-semibold text-foreground">
+                  No nutrition match found
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Estimated only — portions and values are rough approximations.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-1 text-sm font-semibold text-foreground line-clamp-2">
+                  {fdcMatch.description}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  FDC ID {fdcMatch.fdcId}
+                </p>
+              </>
+            )}
           </div>
         </div>
 

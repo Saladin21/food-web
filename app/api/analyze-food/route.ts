@@ -4,6 +4,9 @@ import { findBestFdcMatch } from "@/lib/fdc/search";
 import { scaleNutrition } from "@/lib/nutrition/scale";
 import { computeDailyValuePercent } from "@/lib/nutrition/constants";
 import { sanitizeError, ValidationError, MimoApiError, FdcApiError } from "@/lib/errors";
+import {
+  getDefaultNutritionValues,
+} from "@/lib/types";
 import type {
   FoodState,
   FoodAnalysis,
@@ -67,23 +70,8 @@ export async function POST(request: NextRequest) {
         description: analysis.foodName,
         dataType: "Unknown",
         rankScore: 0,
-        nutrientsPer100g: {
-          calories: null,
-          protein: null,
-          totalFat: null,
-          carbs: null,
-          fiber: null,
-          calcium: null,
-          iron: null,
-          potassium: null,
-          sodium: null,
-          vitaminD: null,
-          addedSugars: null,
-          cholesterol: null,
-          transFat: null,
-          saturatedFat: null,
-          totalSugars: null,
-        },
+        nutrientsPer100g: getDefaultNutritionValues(),
+        nutritionAvailable: false,
       };
     }
 

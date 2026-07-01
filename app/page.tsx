@@ -14,8 +14,22 @@ import { NutritionLabel } from "@/components/nutrition-label";
 import { FoodChat } from "@/components/food-chat";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
+async function parseAnalyzeError(response: Response): Promise<string> {
+  const text = await response.text();
+  try {
+    const parsed = JSON.parse(text);
+    if (parsed && typeof parsed.error === "string") {
+      return parsed.error;
+    }
+  } catch {
+    // Response body wasn't JSON — fall back to raw text.
+  }
+  return text || "Image analysis failed. Please try again.";
+}
+
 export default function Home() {
   const [previewUrl, setPreviewUrl] = React.useState<string | null>(null);
+  const previewUrlRef = React.useRef<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = React.useState(false);
   const [analysisError, setAnalysisError] = React.useState<string | null>(null);
   const [foodState, setFoodState] = React.useState<FoodState | null>(null);
@@ -24,13 +38,30 @@ export default function Home() {
   );
   const [messages, setMessages] = React.useState<ChatMessage[]>([]);
 
+  React.useEffect(() => {
+    return () => {
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current);
+        previewUrlRef.current = null;
+      }
+    };
+  }, []);
+
+  function setPreviewUrlWithCleanup(url: string | null) {
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+    }
+    previewUrlRef.current = url;
+    setPreviewUrl(url);
+  }
+
   async function handleImageSelected(file: File) {
     setAnalysisError(null);
     setFoodState(null);
     setMessages([]);
 
     const url = URL.createObjectURL(file);
-    setPreviewUrl(url);
+    setPreviewUrlWithCleanup(url);
 
     setIsAnalyzing(true);
     try {
@@ -43,8 +74,8 @@ export default function Home() {
       });
 
       if (!response.ok) {
-        const text = await response.text();
-        throw new Error(text || "Image analysis failed. Please try again.");
+        const message = await parseAnalyzeError(response);
+        throw new Error(message);
       }
 
       const data: AnalyzeFoodResponse = await response.json();
@@ -63,16 +94,14 @@ export default function Home() {
           ? err.message
           : "Something went wrong analyzing the image."
       );
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      setPreviewUrl(null);
+      setPreviewUrlWithCleanup(null);
     } finally {
       setIsAnalyzing(false);
     }
   }
 
   function handleClear() {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setPreviewUrl(null);
+    setPreviewUrlWithCleanup(null);
     setFoodState(null);
     setAnalysisError(null);
     setMessages([]);

@@ -29,6 +29,14 @@ type RowProps = {
   medium?: boolean;
 };
 
+function amountWithUnit(
+  value: number | null | undefined,
+  unit: string
+): string {
+  if (value === null || value === undefined) return "—";
+  return `${fmtOne(value)}${unit}`;
+}
+
 function LabelRow({
   label,
   value,
@@ -39,7 +47,7 @@ function LabelRow({
   thick = false,
   medium = false,
 }: RowProps) {
-  const valueText = `${fmtOne(value)}${unit}`;
+  const valueText = amountWithUnit(value, unit);
   const dvText = pct(dv);
 
   return (
@@ -184,29 +192,37 @@ export function NutritionLabel({ label }: NutritionLabelProps) {
           <div className="flex justify-between text-sm">
             <span className="text-foreground">Vitamin D</span>
             <span className="font-medium">
-              {fmtOne(nutrients.vitaminD)}mcg
-              {pct(dv.vitaminD) ? ` ${pct(dv.vitaminD)}` : ""}
+              {amountWithUnit(nutrients.vitaminD, "mcg")}
+              {nutrients.vitaminD != null && pct(dv.vitaminD)
+                ? ` ${pct(dv.vitaminD)}`
+                : ""}
             </span>
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-foreground">Calcium</span>
             <span className="font-medium">
-              {fmtOne(nutrients.calcium)}mg
-              {pct(dv.calcium) ? ` ${pct(dv.calcium)}` : ""}
+              {amountWithUnit(nutrients.calcium, "mg")}
+              {nutrients.calcium != null && pct(dv.calcium)
+                ? ` ${pct(dv.calcium)}`
+                : ""}
             </span>
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-foreground">Iron</span>
             <span className="font-medium">
-              {fmtOne(nutrients.iron)}mg
-              {pct(dv.iron) ? ` ${pct(dv.iron)}` : ""}
+              {amountWithUnit(nutrients.iron, "mg")}
+              {nutrients.iron != null && pct(dv.iron)
+                ? ` ${pct(dv.iron)}`
+                : ""}
             </span>
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-foreground">Potassium</span>
             <span className="font-medium">
-              {fmtOne(nutrients.potassium)}mg
-              {pct(dv.potassium) ? ` ${pct(dv.potassium)}` : ""}
+              {amountWithUnit(nutrients.potassium, "mg")}
+              {nutrients.potassium != null && pct(dv.potassium)
+                ? ` ${pct(dv.potassium)}`
+                : ""}
             </span>
           </div>
         </div>

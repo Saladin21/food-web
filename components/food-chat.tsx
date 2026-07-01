@@ -24,6 +24,24 @@ function isStreamEvent(data: unknown): data is StreamEvent {
   return typeof type === "string";
 }
 
+async function parseChatError(response: Response): Promise<string> {
+  const text = await response.text();
+  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+
+  for (const line of lines) {
+    try {
+      const parsed = JSON.parse(line);
+      if (parsed?.type === "error" && typeof parsed.message === "string") {
+        return parsed.message;
+      }
+    } catch {
+      // Ignore malformed NDJSON lines.
+    }
+  }
+
+  return text || "Chat request failed.";
+}
+
 export function FoodChat({
   foodState,
   messages,
@@ -66,8 +84,8 @@ export function FoodChat({
       });
 
       if (!response.ok) {
-        const body = await response.text();
-        throw new Error(body || "Chat request failed.");
+        const message = await parseChatError(response);
+        throw new Error(message);
       }
 
       if (!response.body) {

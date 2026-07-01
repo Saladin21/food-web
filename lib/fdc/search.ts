@@ -78,5 +78,6 @@ export async function findBestFdcMatch(
     brandName: best.food.brandName,
     rankScore: best.score,
     nutrientsPer100g,
+    nutritionAvailable: true,
   };
 }
