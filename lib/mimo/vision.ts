@@ -63,6 +63,7 @@ export async function analyzeFoodImage(
       },
     ],
     temperature: 0.2,
+    max_completion_tokens: 800,
     response_format: { type: "json_object" },
   });
 

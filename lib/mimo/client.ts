@@ -19,7 +19,9 @@ export interface MimoChatRequest {
   stream?: boolean;
   temperature?: number;
   max_tokens?: number;
+  max_completion_tokens?: number;
   response_format?: { type: "json_object" };
+  thinking?: { type: "disabled" | "enabled" };
 }
 
 export interface MimoChatResponse {
@@ -70,7 +72,7 @@ export async function mimoCompletion(
       "api-key": apiKey,
       Authorization: `Bearer ${apiKey}`,
     },
-    body: JSON.stringify(request),
+    body: JSON.stringify({ thinking: { type: "disabled" }, ...request }),
   });
 
   if (!res.ok) {
@@ -99,7 +101,7 @@ export async function mimoStreamingCompletion(
       "api-key": apiKey,
       Authorization: `Bearer ${apiKey}`,
     },
-    body: JSON.stringify({ ...request, stream: true }),
+    body: JSON.stringify({ thinking: { type: "disabled" }, ...request, stream: true }),
   });
 
   if (!res.ok) {

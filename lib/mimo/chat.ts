@@ -84,6 +84,7 @@ export async function* streamChatResponse(
     model,
     messages: [systemMsg, ...mappedMessages],
     temperature: 0.7,
+    max_completion_tokens: 700,
   });
 
   const reader = stream.getReader();
