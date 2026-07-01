@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 150 10% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 150 10% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 10% 18%;
+    --primary: 152 45% 32%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 140 18% 96%;
+    --secondary-foreground: 150 10% 22%;
+    --muted: 140 14% 96%;
+    --muted-foreground: 150 6% 45%;
+    --accent: 145 50% 94%;
+    --accent-foreground: 152 45% 22%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 140 14% 90%;
+    --input: 140 14% 90%;
+    --ring: 152 45% 32%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* FDA-style nutrition label utilities */
+.nutrition-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+}
+
+.nutrition-label__row {
+  @apply flex items-baseline justify-between border-b border-black/10 py-1.5;
+}
+
+.nutrition-label__row--heavy {
+  @apply border-b-4 border-black/90;
+}
+
+.nutrition-label__row--medium {
+  @apply border-b-2 border-black/70;
+}
